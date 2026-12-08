@@ -8,7 +8,7 @@ const youtubeConfig = {
   // Replace with your channel ID (starts with UC...).
   channelId: 'UC0tMepkUsfdbFgnVuT98wFg',
   // Used only when mode is "selected". Supports raw video ID or full YouTube URL.
-  videoId: 'MHxleqQirMA'
+  videoId: 'w-482eY0WS8'
 };
 
 function getVideoId(input) {

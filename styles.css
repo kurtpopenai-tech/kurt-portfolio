@@ -241,6 +241,12 @@ main {
   background: linear-gradient(180deg, #f8f9fa 0%, #edf2f7 100%);
 }
 
+/* Tighter spacing between Projects → About → Contact than the rest of the page */
+#about,
+#contact {
+  margin-top: -2.75rem;
+}
+
 #contact {
   background: linear-gradient(180deg, var(--primary-container) 0%, #162743 100%);
   color: #edf4ff;
@@ -740,6 +746,11 @@ main {
 
   main {
     gap: 4.5rem;
+  }
+
+  #about,
+  #contact {
+    margin-top: -1.75rem;
   }
 
   .hero,

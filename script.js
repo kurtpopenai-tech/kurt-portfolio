@@ -93,15 +93,22 @@ const observer = new IntersectionObserver(
     });
   },
   {
-    threshold: 0.15,
+    // Trigger as soon as any part of a section enters the screen. A share-based
+    // threshold never fires for sections taller than the screen (Projects on phones).
+    threshold: 0,
     rootMargin: '0px 0px -8% 0px'
   }
 );
 
 revealElements.forEach((element, index) => {
-  element.style.transitionDelay = `${index * 70}ms`;
+  element.style.transitionDelay = `${Math.min(index, 2) * 70}ms`;
   observer.observe(element);
 });
+
+// Safety net: if anything is still hidden after a few seconds, show it.
+setTimeout(() => {
+  revealElements.forEach(element => element.classList.add('in-view'));
+}, 3000);
 
 if (youtubeShowcase) {
   const embedUrl = buildYouTubeEmbedUrl(youtubeConfig);

@@ -753,6 +753,14 @@ main {
     margin-top: -1.75rem;
   }
 
+  .spec-slot figcaption {
+    display: none;
+  }
+
+  .spec-reel {
+    padding: 0.75rem 1rem;
+  }
+
   .hero,
   .section,
   .site-footer {

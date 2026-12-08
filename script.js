@@ -117,3 +117,76 @@ if (youtubeHint && window.location.protocol === 'file:') {
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Spec ad films: three muted clips play inside the Ad Creative card and rotate
+// through the set. They only load and play while the card is on screen.
+const specReel = document.querySelector('[data-spec-reel]');
+
+if (specReel) {
+  const clips = [
+    ['again-vintage', 'Again Vintage'],
+    ['fine-and-raw-chocolate', 'Fine & Raw Chocolate'],
+    ['id-hot-yoga', 'ID Hot Yoga'],
+    ['land-of-barbers', 'Land of Barbers'],
+    ['nagihair', 'NAGIHAIR'],
+    ['perfect-posture-pilates', 'Perfect Posture Pilates'],
+    ['sisters-uptown-bookstore-and-cultural-center', 'Sisters Uptown Bookstore'],
+    ['sugar-hill-creamery', 'Sugar Hill Creamery'],
+    ['wonderland', 'Wonderland'],
+    ['yafa-cafe', 'Yafa Cafe']
+  ];
+  const slots = Array.from(specReel.querySelectorAll('.spec-slot'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let next = 0;
+  let started = false;
+
+  const load = (slot, index) => {
+    const [file, name] = clips[index % clips.length];
+    const video = slot.querySelector('video');
+    video.poster = `assets/spec-ads/${file}.jpg`;
+    slot.querySelector('figcaption').textContent = `${name} · spec`;
+    if (!reduceMotion) {
+      video.src = `assets/spec-ads/${file}.mp4`;
+    }
+  };
+
+  slots.forEach(slot => {
+    load(slot, next++);
+    const video = slot.querySelector('video');
+    video.addEventListener('ended', () => {
+      video.classList.add('is-swapping');
+      setTimeout(() => {
+        load(slot, next++);
+        video.play().catch(() => {});
+        video.classList.remove('is-swapping');
+      }, 300);
+    });
+  });
+
+  if (!reduceMotion) {
+    const reelObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          slots.forEach((slot, i) => {
+            const video = slot.querySelector('video');
+            if (entry.isIntersecting) {
+              if (!started) {
+                // Stagger the start so the three clips don't change at the same moment.
+                setTimeout(() => video.play().catch(() => {}), i * 2500);
+              } else {
+                video.play().catch(() => {});
+              }
+            } else {
+              video.pause();
+            }
+          });
+          if (entry.isIntersecting) {
+            started = true;
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    reelObserver.observe(specReel);
+  }
+}
